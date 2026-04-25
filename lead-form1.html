@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <form id="leadForm">
+    <input name="firstName" placeholder="First Name" required><br><br>
+    <input name="lastName" placeholder="Last Name" required><br><br>
+    <input name="email" type="email" placeholder="Email" required><br><br>
+    <input name="company" placeholder="Company Name"><br><br>
+    <input name="companySize" type="number" placeholder="Company Size"><br><br>
+    <input name="phone" placeholder="Phone Number"><br><br>
+    <select name="requestType">
+      <option value="demo">Requested Demo</option>
+      <option value="general">General Inquiry</option>
+    </select><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById('leadForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      await fetch('https://rex123-iyanu1.app.n8n.cloud/webhook-test/83893ea0-55e0-42f1-a851-26651ca395b8', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      alert('Lead submitted!');
+    });
+  </script>
+</body>
+</html>
+const ipRes = await fetch('https://api.ipinfo.io/json?token=62ff47034ddf07');
+const ipData = await ipRes.json();
+data.ip = ipData.ip;
+data.country = ipData.country;
+data.city = ipData.city;
+data.region = ipData.region;
